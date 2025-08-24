@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_x_product_gender,x.product.gender.access,model_x_product_gender,base.group_user,1,1,1,1
+access_x_product_sub_gender,x.product.sub_gender.access,model_x_product_sub_gender,base.group_user,1,1,1,1
+access_x_product_sex_group,x.product.sex_group.access,model_x_product_sex_group,base.group_user,1,1,1,1
+access_x_product_season,x.product.season.access,model_x_product_season,base.group_user,1,1,1,1
+access_x_product_color,x.product.color.access,model_x_product_color,base.group_user,1,1,1,1
+access_x_product_wama_type,x.product.wama_type.access,model_x_product_wama_type,base.group_user,1,1,1,1
+access_x_product_product_detail,x.product.product_detail.access,model_x_product_product_detail,base.group_user,1,1,1,1
+access_x_product_material,x.product.material.access,model_x_product_material,base.group_user,1,1,1,1
+access_x_product_collection,x.product.collection.access,model_x_product_collection,base.group_user,1,1,1,1

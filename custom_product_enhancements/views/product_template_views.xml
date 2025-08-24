@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+        <record id="product_template_form_view_inherit" model="ir.ui.view">
+            <field name="name">product.template.form.view.inherit</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_code']" position="after">
+                    <field name="x_model_name"/>
+                    <field name="x_model_number"/>
+                    <field name="x_brand_code"/>
+                    <field name="x_brand_language1"/>
+                    <field name="x_brand_language2"/>
+                    <field name="x_hs_code"/>
+                </xpath>
+                <xpath expr="//page[@name='sales']" position="inside">
+                    <group string="Product Details">
+                        <group>
+                            <field name="x_gender_id"/>
+                            <field name="x_sub_gender_id"/>
+                            <field name="x_sex_group_id"/>
+                            <field name="x_season_id"/>
+                            <field name="x_color_id"/>
+                            <field name="x_wama_type_id"/>
+                            <field name="x_product_detail_id"/>
+                        </group>
+                        <group>
+                            <field name="x_division"/>
+                            <field name="x_material_id"/>
+                            <field name="x_composition"/>
+                            <field name="x_collection_ids" widget="many2many_tags"/>
+                            <field name="x_shopify_tags"/>
+                            <field name="x_breakout"/>
+                        </group>
+                    </group>
+                </xpath>
+                <xpath expr="//notebook/page[@name='notes']" position="after">
+                    <page string="Internal Notes" name="internal_notes_page">
+                        <field name="x_internal_notes"/>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
