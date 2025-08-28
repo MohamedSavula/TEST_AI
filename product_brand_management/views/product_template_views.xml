@@ -8,8 +8,8 @@
             <field name="inherit_id" ref="product.product_template_form_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='categ_id']" position="after">
-                    <field name="product_brand_id"/>
-                    <field name="product_brand_line_id"/>
+                    <field name="brand_id"/>
+                    <field name="brand_line_id"/>
                 </xpath>
             </field>
         </record>
@@ -21,8 +21,8 @@
             <field name="inherit_id" ref="product.product_template_tree_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='name']" position="after">
-                    <field name="product_brand_id"/>
-                    <field name="product_brand_line_id"/>
+                    <field name="brand_id"/>
+                    <field name="brand_line_id"/>
                 </xpath>
             </field>
         </record>
@@ -34,11 +34,11 @@
             <field name="inherit_id" ref="product.product_template_search_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//filter[@name='inactive']" position="after">
-                    <filter string="Brand" name="filter_by_brand" domain="[]" context="{'group_by': 'product_brand_id'}"/>
-                    <filter string="Brand Line" name="filter_by_brand_line" domain="[]" context="{'group_by': 'product_brand_line_id'}"/>
+                    <filter string="Brand" name="filter_by_brand" domain="[]" context="{'group_by': 'brand_id'}"/>
+                    <filter string="Brand Line" name="filter_by_brand_line" domain="[]" context="{'group_by': 'brand_line_id'}"/>
                     <separator/>
-                    <field name="product_brand_id" filter_domain="[('product_brand_id', 'ilike', self)]"/>
-                    <field name="product_brand_line_id" filter_domain="[('product_brand_line_id', 'ilike', self)]"/>
+                    <field name="brand_id" filter_domain="[('brand_id', 'ilike', self)]"/>
+                    <field name="brand_line_id" filter_domain="[('brand_line_id', 'ilike', self)]"/>
                 </xpath>
             </field>
         </record>

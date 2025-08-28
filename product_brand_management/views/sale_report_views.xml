@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend sale.report search view to add brand and brand line filters -->
+        <record id="view_sales_order_line_filter_inherit_brand" model="ir.ui.view">
+            <field name="name">sale.report.search.inherit.brand</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.view_sales_order_line_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='date_order']" position="after">
+                    <filter string="Brand" name="filter_by_brand" domain="[]" context="{'group_by': 'brand_id'}"/>
+                    <filter string="Brand Line" name="filter_by_brand_line" domain="[]" context="{'group_by': 'brand_line_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Extend sale.report pivot view to add brand and brand line -->
+        <record id="view_report_sale_pivot_inherit_brand" model="ir.ui.view">
+            <field name="name">sale.report.pivot.inherit.brand</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.view_report_sale_pivot"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="brand_id" type="row"/>
+                    <field name="brand_line_id" type="row"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Extend sale.report graph view to add brand and brand line -->
+        <record id="view_report_sale_graph_inherit_brand" model="ir.ui.view">
+            <field name="name">sale.report.graph.inherit.brand</field>
+            <field name="model">sale.report</field>
+            <field name="inherit_id" ref="sale.view_report_sale_graph"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="after">
+                    <field name="brand_id" type="col"/>
+                    <field name="brand_line_id" type="col"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
