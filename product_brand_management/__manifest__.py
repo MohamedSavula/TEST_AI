@@ -16,6 +16,8 @@
         'security/ir.model.access.csv',
         'views/product_brand_views.xml',
         'views/product_template_views.xml',
+        'models/sale_report.py',
+        'views/sale_report_views.xml',
     ],
     'installable': True,
     'application': False,
