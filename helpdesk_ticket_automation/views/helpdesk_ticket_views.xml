@@ -1,1 +1,18 @@
-<odoo></odoo>
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="helpdesk_ticket_view_form_inherit_automation" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.view.form.inherit.automation</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Ensure user_id is visible, typically it's already there, but we ensure it's in a good spot -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="user_id" widget="many2one_avatar_user"/>
+            </xpath>
+            <!-- Ensure stage_id is visible, typically it's already there -->
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="stage_id" widget="statusbar" clickable="True" options="{'fold_field': 'fold'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
